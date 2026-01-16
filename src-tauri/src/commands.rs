@@ -6,7 +6,7 @@ pub fn command_names() -> Vec<&'static str> {
 
 pub fn export_pptx(
     html_path: &str,
-    _selector: &str,
+    selector: &str,
     mode: &str,
     output_path: Option<&str>,
 ) -> anyhow::Result<String> {
@@ -14,12 +14,14 @@ pub fn export_pptx(
         anyhow::bail!("unsupported mode: {}", mode);
     }
 
-    export_from_images(html_path, output_path)
+    export_from_images(html_path, selector, output_path)
 }
 
 #[cfg(test)]
 mod tests {
     use super::{command_names, export_pptx};
+    use std::fs;
+    use std::time::{SystemTime, UNIX_EPOCH};
 
     #[test]
     fn commands_include_render_and_export() {
@@ -34,7 +36,13 @@ mod tests {
             "{}/../tests/fixtures/basic-deck/index.html",
             env!("CARGO_MANIFEST_DIR")
         );
-        let out = export_pptx(&path, ".slide", "image", None).unwrap();
+        let timestamp = SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .expect("time")
+            .as_nanos();
+        let out_path = std::env::temp_dir().join(format!("aippt-test-{}.pptx", timestamp));
+        let out = export_pptx(&path, ".slide", "image", Some(out_path.to_str().unwrap())).unwrap();
         assert!(out.ends_with(".pptx"));
+        assert!(fs::metadata(&out).is_ok());
     }
 }
