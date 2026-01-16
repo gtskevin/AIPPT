@@ -2,3 +2,5 @@
 node_modules/
 .worktrees/
 src-tauri/target/
+sidecar/pptx/dist/
+tests/fixtures/**/*.pptx

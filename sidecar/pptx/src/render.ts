@@ -22,7 +22,7 @@ export async function renderSlides(htmlPath: string, selector: string, outDir: s
   for (let index = 0; index < slides.length; index += 1) {
     await page.evaluate(
       ({ slideSelector, activeIndex }) => {
-        const elements = Array.from(document.querySelectorAll(slideSelector));
+        const elements = Array.from(document.querySelectorAll(slideSelector)) as HTMLElement[];
         elements.forEach((element, idx) => {
           const isActive = idx === activeIndex;
           element.setAttribute("data-aippt-active", isActive ? "true" : "false");
