@@ -1,0 +1,3 @@
+- Image mode exports a PPTX with the correct number of slides
+- Editable mode exports a PPTX with text editable in Keynote
+- Missing assets show warnings but export completes
