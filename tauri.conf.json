@@ -1,0 +1,25 @@
+{
+  "package": {
+    "productName": "AIPPT",
+    "version": "0.1.0"
+  },
+  "build": {
+    "beforeBuildCommand": "npm run build",
+    "beforeDevCommand": "npm run dev",
+    "devPath": "http://localhost:5173",
+    "distDir": "../dist"
+  },
+  "tauri": {
+    "bundle": {
+      "active": true,
+      "identifier": "com.aippt.app"
+    },
+    "windows": [
+      {
+        "title": "AIPPT",
+        "width": 900,
+        "height": 600
+      }
+    ]
+  }
+}
