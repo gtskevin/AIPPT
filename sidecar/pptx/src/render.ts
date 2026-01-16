@@ -21,7 +21,7 @@ export async function renderSlides(htmlPath: string, selector: string, outDir: s
   const images: string[] = [];
   for (let index = 0; index < slides.length; index += 1) {
     await page.evaluate(
-      ({ slideSelector, activeIndex }) => {
+      ({ slideSelector, activeIndex }: { slideSelector: string; activeIndex: number }) => {
         const elements = Array.from(document.querySelectorAll(slideSelector)) as HTMLElement[];
         elements.forEach((element, idx) => {
           const isActive = idx === activeIndex;
