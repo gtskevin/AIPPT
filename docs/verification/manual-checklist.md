@@ -1,3 +1,3 @@
-- Image mode exports a PPTX with the correct number of slides
-- Editable mode exports a PPTX with text editable in Keynote
-- Missing assets show warnings but export completes
+- [x] Image mode exports a PPTX with the correct number of slides (verified 2026-01-16, /tmp/aippt-manual.pptx)
+- [ ] Editable mode exports a PPTX with text editable in Keynote
+- [ ] Missing assets show warnings but export completes
