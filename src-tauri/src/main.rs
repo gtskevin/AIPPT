@@ -4,6 +4,7 @@
 )]
 
 mod commands;
+mod render;
 
 fn main() {
     tauri::Builder::default()
